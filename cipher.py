@@ -1,5 +1,7 @@
 # HIT137 - Assignment 2
 # Question 1: Text Encryption and Decryption
+# Nguyen Thi Hong - S407686
+# Dewa Putu Ferdi Yoga Pratama - 407781
 # Group: DAN/EXT 05
 
 
