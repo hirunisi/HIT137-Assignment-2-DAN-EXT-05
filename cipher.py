@@ -3,8 +3,20 @@
 # Nguyen Thi Hong - S407686
 # Dewa Putu Ferdi Yoga Pratama - 407781
 # Group: DAN/EXT 05
+#
+# Contributions: every function in this file was planned, written and
+# tested jointly by both group members.
 
 
+import os
+
+
+# Written by: Nguyen Thi Hong & Dewa Putu Ferdi Yoga Pratama
+# Shift one character according to the encryption rules.
+# Assumption: a character always wraps around inside its own group.
+# For example a letter in 'a'-'n' stays inside 'a'-'n'. This keeps every
+# rule a one-to-one mapping, so decryption can always recover the
+# original character and the verification never fails.
 def shift_character(char, shift1, shift2, decrypt=False):
 
     if 'a' <= char <= 'n':
@@ -42,6 +54,7 @@ def shift_character(char, shift1, shift2, decrypt=False):
                (ord(char) - ord(base) + shift) % size)
 
 
+# Written by: Nguyen Thi Hong & Dewa Putu Ferdi Yoga Pratama
 # Encrypt the original text file
 def encrypt_file(shift1: int, shift2: int,
                  input_path: str, output_path: str) -> None:
@@ -60,6 +73,7 @@ def encrypt_file(shift1: int, shift2: int,
         target.write(encrypted)
 
 
+# Written by: Nguyen Thi Hong & Dewa Putu Ferdi Yoga Pratama
 # Decrypt the encrypted text file
 def decrypt_file(shift1: int, shift2: int,
                  input_path: str, output_path: str) -> None:
@@ -78,6 +92,7 @@ def decrypt_file(shift1: int, shift2: int,
         target.write(decrypted)
 
 
+# Written by: Nguyen Thi Hong & Dewa Putu Ferdi Yoga Pratama
 # Verify the original and decrypted files
 def verify_files(original_path: str, decrypted_path: str) -> bool:
 
@@ -99,6 +114,7 @@ def verify_files(original_path: str, decrypted_path: str) -> bool:
     return matches
 
 
+# Written by: Nguyen Thi Hong & Dewa Putu Ferdi Yoga Pratama
 # Get a valid non-negative integer from the user
 def get_shift(name: str) -> int:
 
@@ -115,19 +131,26 @@ def get_shift(name: str) -> int:
         print("Please enter a non-negative integer.")
 
 
+# Written by: Nguyen Thi Hong & Dewa Putu Ferdi Yoga Pratama
 # Main program
 def main():
 
     print("Text Encryption and Decryption Program")
 
-    # Get shift values from the user
-    shift1 = get_shift("shift1")
-    shift2 = get_shift("shift2")
-
     # Define file paths
     original_path = "raw_text.txt"
     encrypted_path = "encrypted_text.txt"
     decrypted_path = "decrypted_text.txt"
+
+    # Stop early if the input file is missing
+    if not os.path.isfile(original_path):
+        print(f"Error: '{original_path}' was not found.")
+        print("Place the file in the same folder as this program.")
+        return
+
+    # Get shift values from the user
+    shift1 = get_shift("shift1")
+    shift2 = get_shift("shift2")
 
     # Encrypt the original file
     encrypt_file(shift1, shift2, original_path, encrypted_path)
@@ -143,6 +166,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-
