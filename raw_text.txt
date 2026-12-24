@@ -1,0 +1,17 @@
+HIT137 Assignment 2 - Question 1 Sample Text
+Group: DAN/EXT 05
+
+The quick brown fox jumps over the lazy dog.
+THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG.
+
+Lowercase first half  (a-n): abcdefghijklmn
+Lowercase second half (o-z): opqrstuvwxyz
+Uppercase first half  (A-M): ABCDEFGHIJKLM
+Uppercase second half (N-Z): NOPQRSTUVWXYZ
+Digits (0-9): 0123456789
+
+Symbols stay unchanged: . , ; : ! ? ' " ( ) [ ] { } < > / \ | @ # $ % ^ & * - _ + =
+A tab character follows this colon:	and the sentence ends here.
+
+Charles Darwin University, Darwin NT 0800, Australia.
+Casuarina campus opened in 1974 and has around 24000 students.
